@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-HQ Trading Desk · Paper Trading live</title>
-<meta name="description" content="Experiment public AI-HQ: strategii de trading simulate pe date reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei.">
+<meta name="theme-color" content="#0b0f17"><meta property="og:title" content="AI-HQ Trading Desk · Paper Trading live"><meta property="og:description" content="Strategii de trading simulate pe prețuri reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei."><meta property="og:type" content="website"><meta name="description" content="Experiment public AI-HQ: strategii de trading simulate pe date reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei.">
 <style>
 :root{--bg:#0b0f17;--card:#121826;--line:#1f2937;--tx:#e6ebf4;--mu:#8b97ad;--ac:#5eead4;--up:#34d399;--dn:#f87171;--c1:#94a3b8;--c2:#60a5fa;--c3:#fbbf24;--c4:#c084fc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#13213a 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -51,10 +51,10 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
 document.getElementById('upd').textContent='Actualizat '+d.updated;
 const best=[...d.strategies].sort((a,b)=>b.equity-a.equity)[0];
 const tot=d.strategies.filter(s=>s.id!='BH');const bh=d.strategies.find(s=>s.id=='BH');
-const open=d.positions.filter(p=>p.strategy!='BH').length;
+const open=d.positions.filter(p=>p.strategy!='Buy&Hold').length;
 const k=(a,b,c,cl)=>`<div class="card"><div class="k">${a}</div><div class="v ${cl||''}">${b}</div><div class="s mu">${c}</div></div>`;
 const s3=d.strategies.find(s=>s.id=='S3');
-document.getElementById('kpi').innerHTML=k('Bat Buy &amp; Hold',tot.filter(s=>s.equity>bh.equity).length+' din '+tot.length,'diferență vs B&amp;H: cea mai bună strategie '+sg(best.equity-bh.equity)+' USD')+k('Strategii active',tot.length,open+' poziții deschise, '+tot.filter(s=>s.trades==0).length+' pe cash')+k('Tranzacții executate',d.trades.length,'incl. benchmark')+k('Buy &amp; Hold',sg((bh.equity-d.capital)/d.capital*100)+'%',bh.equity?'$'+f(bh.equity):'',cls(bh.equity-d.capital));
+document.getElementById('kpi').innerHTML=k('Bat Buy &amp; Hold',tot.filter(s=>s.equity>bh.equity).length+' din '+tot.length,'diferență vs B&amp;H: cea mai bună strategie '+sg(best.equity-bh.equity)+' USD')+k('Strategii active',tot.length,open+' poziții deschise, '+tot.filter(s=>s.trades==0).length+' pe cash')+k('Expunere pe piață',f(tot.reduce((a,s)=>a+(s.equity-d.capital>-1e9?0:0),0)+d.positions.filter(p=>p.strategy!='Buy&Hold').reduce((a,p)=>a+p.value,0)/(tot.length*d.capital)*100,1)+'%',d.trades.length+' tranzacții executate (incl. benchmark)')+k('Buy &amp; Hold',sg((bh.equity-d.capital)/d.capital*100)+'%',bh.equity?'$'+f(bh.equity):'',cls(bh.equity-d.capital));
 document.getElementById('st').innerHTML=d.strategies.map(s=>{const p=s.equity-d.capital;return `<div class="card sc"><div class="bar" style="background:${col[s.id]}"></div><div class="top"><h3>${s.name}</h3><span class="tag">${s.status}</span></div><div class="v">$${f(s.equity)}</div><div class="s ${cls(p)}">${sg(p)} USD · ${sg(p/d.capital*100)}%</div><p>${s.desc}</p><div class="m"><span>${s.trades} tranz. · comision $${f(s.fees)}</span><span>${s.note}</span></div></div>`}).join('');
 document.getElementById('mk').innerHTML=d.market.map(m=>`<div><div class="k">${m.k}</div><div style="font-size:20px;font-weight:700">${m.v}</div><div class="s mu">${m.s}</div></div>`).join('');
 document.getElementById('pos').innerHTML='<tr><th>Strategie</th><th>Pereche</th><th class="r">Intrare</th><th class="r">Preț acum</th><th class="r">Stop</th><th class="r">Valoare</th><th class="r">P&amp;L</th></tr>'+d.positions.map(p=>`<tr><td>${p.strategy}</td><td>${p.pair}</td><td class="r">${f(p.entry)}</td><td class="r">${f(p.price)}</td><td class="r">${p.stop?f(p.stop):'–'}</td><td class="r">$${f(p.value)}</td><td class="r ${cls(p.pnl)}">${sg(p.pnl)} (${sg(p.pnl_pct)}%)</td></tr>`).join('');
