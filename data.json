@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28 16:05 CET",
+ "updated": "2026-11-28 20:05 CET",
  "start": "2026-11-28 12:16 CET",
  "capital": 10000,
  "prices": {
-  "BTCUSDT": 59378.42,
-  "ETHUSDT": 1649.62
+  "BTCUSDT": 59490.04,
+  "ETHUSDT": 1649.44
  },
  "strategies": [
   {
@@ -31,7 +31,7 @@
    "id": "S3",
    "name": "RSI14 Dip-Buy",
    "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
-   "equity": 9984.01,
+   "equity": 9985.58,
    "fees": 1.6,
    "trades": 2,
    "status": "2 poziții deschise",
@@ -41,7 +41,7 @@
    "id": "BH",
    "name": "Buy & Hold",
    "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
-   "equity": 9901.0,
+   "equity": 9909.76,
    "fees": 10,
    "trades": 2,
    "status": "Investit",
@@ -55,10 +55,10 @@
    "entry": 59953.06,
    "qty": 0.014754,
    "stop": 53175.26,
-   "price": 59378.42,
-   "value": 876.07,
-   "pnl": -9.36,
-   "pnl_pct": -1.06
+   "price": 59490.04,
+   "value": 877.72,
+   "pnl": -7.71,
+   "pnl_pct": -0.87
   },
   {
    "strategy": "S3",
@@ -66,10 +66,10 @@
    "entry": 1663.31,
    "qty": 0.432152,
    "stop": 1431.91,
-   "price": 1649.62,
-   "value": 712.89,
-   "pnl": -6.63,
-   "pnl_pct": -0.92
+   "price": 1649.44,
+   "value": 712.81,
+   "pnl": -6.71,
+   "pnl_pct": -0.93
   },
   {
    "strategy": "Buy&Hold",
@@ -77,10 +77,10 @@
    "entry": 59953.06,
    "qty": 0.083315,
    "stop": null,
-   "price": 59378.42,
-   "value": 4947.11,
-   "pnl": -52.89,
-   "pnl_pct": -1.06
+   "price": 59490.04,
+   "value": 4956.41,
+   "pnl": -43.59,
+   "pnl_pct": -0.87
   },
   {
    "strategy": "Buy&Hold",
@@ -88,10 +88,10 @@
    "entry": 1663.31,
    "qty": 3.003049,
    "stop": null,
-   "price": 1649.62,
-   "value": 4953.89,
-   "pnl": -46.11,
-   "pnl_pct": -0.92
+   "price": 1649.44,
+   "value": 4953.35,
+   "pnl": -46.65,
+   "pnl_pct": -0.93
   }
  ],
  "trades": [
@@ -140,18 +140,18 @@
   },
   {
    "k": "BTC 30 zile",
-   "v": "−26,1%",
-   "s": "7z −2,1% · sub SMA50 cu ~20%"
+   "v": "−26,4%",
+   "s": "7z −0,9% · sub SMA50 cu ~20%"
   },
   {
    "k": "ETH 30 zile",
-   "v": "−29,2%",
-   "s": "7z −3,2% · mai slab decât BTC"
+   "v": "−29,5%",
+   "s": "7z −1,9% · mai slab decât BTC"
   },
   {
    "k": "Cap. piață crypto",
-   "v": "2,06 T$",
-   "s": "−5,7% în 24h · dominanță BTC 57,7%"
+   "v": "2,07 T$",
+   "s": "−3,3% în 24h · dominanță BTC 57,8%"
   }
  ],
  "history": [
@@ -175,6 +175,13 @@
    "S2": 10000,
    "S3": 9984.01,
    "BH": 9901.0
+  },
+  {
+   "t": "20:05",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9985.58,
+   "BH": 9909.76
   }
  ]
 }
