@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-HQ Trading Desk · Paper Trading live</title>
+<meta name="description" content="Experiment public AI-HQ: strategii de trading simulate pe date reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei.">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--line:#1f2937;--tx:#e6ebf4;--mu:#8b97ad;--ac:#5eead4;--up:#34d399;--dn:#f87171;--c1:#94a3b8;--c2:#60a5fa;--c3:#fbbf24;--c4:#c084fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#13213a 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--ac);text-decoration:none}.w{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.logo{font-weight:800;letter-spacing:.5px}.logo b{color:var(--ac)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:#0e1422}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 var(--up);animation:p 2s infinite}@keyframes p{70%{box-shadow:0 0 0 7px transparent}}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:28px 0 12px;letter-spacing:-1px}h1 span{color:var(--ac)}
+.lead{color:var(--mu);max-width:640px;font-size:17px;margin:0 0 20px}
+.warn{border:1px solid #3b3320;background:#1a1608;color:#e7d9a8;border-radius:12px;padding:10px 14px;font-size:13px;margin:18px 0 6px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--mu);margin:40px 0 14px;font-weight:600}
+.grid{display:grid;gap:14px;align-items:start}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:2fr 1fr}
+.card{background:linear-gradient(180deg,#141b2b,var(--card));border:1px solid var(--line);border-radius:16px;padding:18px}
+.k{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:1px}.v{font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.s{font-size:13px;margin-top:2px}.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+.sc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.sc h3{margin:0;font-size:16px}.tag{font-size:11px;border-radius:6px;padding:2px 8px;background:#0e1422;border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.sc p{color:var(--mu);font-size:13px;margin:10px 0 0;min-height:60px}.sc .m{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--mu);border-top:1px solid var(--line);padding-top:10px}
+.bar{height:4px;border-radius:2px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th{color:var(--mu);font-weight:500;font-size:12px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}td{padding:11px 10px;border-bottom:1px solid #161e2d;vertical-align:top}td.r,th.r{text-align:right}
+.b{font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px}.buy{background:#0f2d22;color:var(--up)}.sell{background:#321616;color:var(--dn)}
+.tw{overflow-x:auto}.why{color:var(--mu);font-size:13px;max-width:520px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:8px}.leg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.mk{display:grid;gap:12px}.mk div{padding-bottom:12px;border-bottom:1px solid var(--line)}.mk div:last-child{border:0;padding:0}
+footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mu);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta{display:inline-block;background:var(--ac);color:#04201c;font-weight:700;border-radius:10px;padding:10px 18px;margin-top:6px}
+@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}@media(max-width:480px){.g4{grid-template-columns:1fr}.v{font-size:24px}}
+</style></head><body><div class="w">
+<nav><div class="logo">AI<b>-HQ</b> <span class="mu" style="font-weight:500">/ Trading Desk</span></div><div class="pill"><span class="dot"></span><span id="upd">live</span></div></nav>
+<h1>Un birou de trading condus de AI.<br><span>Banii sunt virtuali. Deciziile sunt reale.</span></h1>
+<p class="lead">Experiment public: 4 portofolii simulate pe prețuri live BTC și ETH. Fiecare cumpărare și vânzare apare aici cu motivul ei, iar rezultatul se compară cu simpla ținere (buy &amp; hold).</p>
+<div class="warn">Simulare pe capital virtual de 10.000 USD per strategie. Nu există cont de exchange, chei sau ordine reale. Nu este sfat financiar. Rezultatele trecute nu garantează nimic.</div>
+
+<h2>Rezultat total</h2><div class="grid g4" id="kpi"></div>
+<h2>Evoluția capitalului</h2>
+<div class="grid g2"><div class="card"><svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Evoluție capital"></svg><div class="leg" id="leg"></div></div>
+<div class="card"><div class="k" style="margin-bottom:12px">Pulsul pieței</div><div class="mk" id="mk"></div></div></div>
+<h2>Strategii</h2><div class="grid g4" id="st"></div>
+<h2>Poziții deschise</h2><div class="card tw"><table id="pos"></table></div>
+<h2>Jurnal de tranzacții, cu motiv</h2><div class="card tw"><table id="tr"></table></div>
+<footer><div>Construit de <a href="https://aihq.ro">AI-HQ</a>. Date: Binance market data publice, CoinGecko, alternative.me. Actualizat la fiecare 4 ore.</div><div><a class="cta" href="https://aihq.ro">Vezi ce poate face AI-HQ pentru firma ta</a></div></footer>
+</div>
+<script>
+const f=(n,d=2)=>n.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=n=>n>0?'up':n<0?'dn':'mu';const sg=n=>(n>0?'+':'')+f(n);
+const col={S1:'#94a3b8',S2:'#60a5fa',S3:'#fbbf24',BH:'#c084fc'};
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+document.getElementById('upd').textContent='Actualizat '+d.updated;
+const best=[...d.strategies].sort((a,b)=>b.equity-a.equity)[0];
+const tot=d.strategies.filter(s=>s.id!='BH');const bh=d.strategies.find(s=>s.id=='BH');
+const open=d.positions.filter(p=>p.strategy!='BH').length;
+const k=(a,b,c,cl)=>`<div class="card"><div class="k">${a}</div><div class="v ${cl||''}">${b}</div><div class="s mu">${c}</div></div>`;
+const s3=d.strategies.find(s=>s.id=='S3');
+document.getElementById('kpi').innerHTML=k('Bat Buy &amp; Hold',tot.filter(s=>s.equity>bh.equity).length+' din '+tot.length,'diferență vs B&amp;H: cea mai bună strategie '+sg(best.equity-bh.equity)+' USD')+k('Strategii active',tot.length,open+' poziții deschise, '+tot.filter(s=>s.trades==0).length+' pe cash')+k('Tranzacții executate',d.trades.length,'incl. benchmark')+k('Buy &amp; Hold',sg((bh.equity-d.capital)/d.capital*100)+'%',bh.equity?'$'+f(bh.equity):'',cls(bh.equity-d.capital));
+document.getElementById('st').innerHTML=d.strategies.map(s=>{const p=s.equity-d.capital;return `<div class="card sc"><div class="bar" style="background:${col[s.id]}"></div><div class="top"><h3>${s.name}</h3><span class="tag">${s.status}</span></div><div class="v">$${f(s.equity)}</div><div class="s ${cls(p)}">${sg(p)} USD · ${sg(p/d.capital*100)}%</div><p>${s.desc}</p><div class="m"><span>${s.trades} tranz. · comision $${f(s.fees)}</span><span>${s.note}</span></div></div>`}).join('');
+document.getElementById('mk').innerHTML=d.market.map(m=>`<div><div class="k">${m.k}</div><div style="font-size:20px;font-weight:700">${m.v}</div><div class="s mu">${m.s}</div></div>`).join('');
+document.getElementById('pos').innerHTML='<tr><th>Strategie</th><th>Pereche</th><th class="r">Intrare</th><th class="r">Preț acum</th><th class="r">Stop</th><th class="r">Valoare</th><th class="r">P&amp;L</th></tr>'+d.positions.map(p=>`<tr><td>${p.strategy}</td><td>${p.pair}</td><td class="r">${f(p.entry)}</td><td class="r">${f(p.price)}</td><td class="r">${p.stop?f(p.stop):'–'}</td><td class="r">$${f(p.value)}</td><td class="r ${cls(p.pnl)}">${sg(p.pnl)} (${sg(p.pnl_pct)}%)</td></tr>`).join('');
+document.getElementById('tr').innerHTML='<tr><th>Când</th><th>Strategie</th><th>Acțiune</th><th class="r">Preț</th><th class="r">USD</th><th>Motiv</th></tr>'+d.trades.map(t=>`<tr><td style="white-space:nowrap">${t.t}</td><td>${t.strategy}</td><td><span class="b ${t.side=='BUY'?'buy':'sell'}">${t.side}</span> ${t.pair}</td><td class="r">${f(t.price)}</td><td class="r">$${f(t.usd)}</td><td class="why">${t.reason}</td></tr>`).join('');
+// chart
+const H=d.history,keys=['S1','S2','S3','BH'];const all=H.flatMap(h=>keys.map(k=>h[k]));let lo=Math.min(...all,d.capital),hi=Math.max(...all,d.capital);const pad=Math.max((hi-lo)*.25,40);lo-=pad;hi+=pad;
+const X=i=>50+(H.length>1?i/(H.length-1):0)*560,Y=v=>230-(v-lo)/(hi-lo)*200;let s='';
+for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="50" x2="610" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2937"/><text x="44" y="${Y(v)+4}" text-anchor="end" fill="#8b97ad" font-size="11">${f(v,0)}</text>`}
+s+=`<line x1="50" x2="610" y1="${Y(d.capital)}" y2="${Y(d.capital)}" stroke="#334155" stroke-dasharray="4 4"/>`;
+keys.forEach(k=>{const pts=H.map((h,i)=>X(i)+','+Y(h[k])).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${col[k]}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${X(H.length-1)}" cy="${Y(H[H.length-1][k])}" r="4" fill="${col[k]}"/>`});
+H.forEach((h,i)=>{s+=`<text x="${X(i)}" y="252" text-anchor="${i==0?'start':i==H.length-1?'end':'middle'}" fill="#8b97ad" font-size="11">${h.t}</text>`});
+document.getElementById('ch').innerHTML=s;
+document.getElementById('leg').innerHTML=d.strategies.map(x=>`<span><i style="background:${col[x.id]}"></i>${x.name}</span>`).join('')+'<span class="mu">- - capital inițial 10.000</span>';
+});
+</script></body></html>

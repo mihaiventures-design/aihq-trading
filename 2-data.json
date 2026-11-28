@@ -1,0 +1,173 @@
+{
+ "updated": "2026-11-28 12:20 CET",
+ "start": "2026-11-28 12:16 CET",
+ "capital": 10000,
+ "prices": {
+  "BTCUSDT": 59268.01,
+  "ETHUSDT": 1647.88
+ },
+ "strategies": [
+  {
+   "id": "S1",
+   "name": "SMA50 Trend",
+   "desc": "Intră când închiderea zilnică trece peste media de 50 de zile. Iese sub medie sau la stop 2×ATR.",
+   "equity": 10000,
+   "fees": 0,
+   "trades": 0,
+   "status": "Pe cash",
+   "note": "BTC și ETH sunt sub SMA50"
+  },
+  {
+   "id": "S2",
+   "name": "Donchian 20/10",
+   "desc": "Breakout: intră la un maxim nou pe 20 de zile, iese la un minim pe 10 zile sau la stop 2×ATR.",
+   "equity": 10000,
+   "fees": 0,
+   "trades": 0,
+   "status": "Pe cash",
+   "note": "Niciun maxim de 20 zile spart"
+  },
+  {
+   "id": "S3",
+   "name": "RSI14 Dip-Buy",
+   "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
+   "equity": 9981.62,
+   "fees": 1.6,
+   "trades": 2,
+   "status": "2 poziții deschise",
+   "note": "RSI 26,6 BTC / 27,8 ETH"
+  },
+  {
+   "id": "BH",
+   "name": "Buy & Hold",
+   "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
+   "equity": 9886.59,
+   "fees": 10,
+   "trades": 2,
+   "status": "Investit",
+   "note": "Referință de comparație"
+  }
+ ],
+ "positions": [
+  {
+   "strategy": "S3",
+   "pair": "BTC/USDT",
+   "entry": 59953.06,
+   "qty": 0.014754,
+   "stop": 53175.26,
+   "price": 59268.01,
+   "value": 874.44,
+   "pnl": -10.99,
+   "pnl_pct": -1.24
+  },
+  {
+   "strategy": "S3",
+   "pair": "ETH/USDT",
+   "entry": 1663.31,
+   "qty": 0.432152,
+   "stop": 1431.91,
+   "price": 1647.88,
+   "value": 712.13,
+   "pnl": -7.39,
+   "pnl_pct": -1.03
+  },
+  {
+   "strategy": "Buy&Hold",
+   "pair": "BTC/USDT",
+   "entry": 59953.06,
+   "qty": 0.083315,
+   "stop": null,
+   "price": 59268.01,
+   "value": 4937.93,
+   "pnl": -62.07,
+   "pnl_pct": -1.24
+  },
+  {
+   "strategy": "Buy&Hold",
+   "pair": "ETH/USDT",
+   "entry": 1663.31,
+   "qty": 3.003049,
+   "stop": null,
+   "price": 1647.88,
+   "value": 4948.66,
+   "pnl": -51.34,
+   "pnl_pct": -1.03
+  }
+ ],
+ "trades": [
+  {
+   "t": "2026-11-28 12:16",
+   "strategy": "S3",
+   "side": "BUY",
+   "pair": "BTC/USDT",
+   "price": 59953.06,
+   "usd": 884.55,
+   "reason": "RSI14 zilnic 26,6 < 30 (supravândut). Stop 53.175 (2×ATR14), risc 1% = 100 USD, poziție 8,8% din capital. Context: Fear&Greed 10."
+  },
+  {
+   "t": "2026-11-28 12:16",
+   "strategy": "S3",
+   "side": "BUY",
+   "pair": "ETH/USDT",
+   "price": 1663.31,
+   "usd": 718.8,
+   "reason": "RSI14 zilnic 27,8 < 30. Stop 1.432 (2×ATR14), risc 1% = 100 USD, poziție 7,2% din capital."
+  },
+  {
+   "t": "2026-11-28 12:16",
+   "strategy": "BH",
+   "side": "BUY",
+   "pair": "BTC/USDT",
+   "price": 59953.06,
+   "usd": 5000,
+   "reason": "Start benchmark: 50% BTC."
+  },
+  {
+   "t": "2026-11-28 12:16",
+   "strategy": "BH",
+   "side": "BUY",
+   "pair": "ETH/USDT",
+   "price": 1663.31,
+   "usd": 5000,
+   "reason": "Start benchmark: 50% ETH."
+  }
+ ],
+ "market": [
+  {
+   "k": "Fear & Greed",
+   "v": "10",
+   "s": "Extreme Fear (3 zile la rând)"
+  },
+  {
+   "k": "BTC 30 zile",
+   "v": "−26,1%",
+   "s": "sub SMA50 cu ~20%"
+  },
+  {
+   "k": "ETH 30 zile",
+   "v": "−29,0%",
+   "s": "mai slab decât BTC"
+  },
+  {
+   "k": "Cap. piață crypto",
+   "v": "2,03 T$",
+   "s": "−6,1% în 24h · dominanță BTC 58,4%"
+  }
+ ],
+ "history": [
+  {
+   "t": "12:16",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9998.4,
+   "BH": 9990.0
+  },
+  {
+   "t": "12:20",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9981.62,
+   "BH": 9886.59
+  }
+ ]
+}
