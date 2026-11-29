@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-29 12:05 CET",
+ "updated": "2026-11-29 16:05 CET",
  "start": "2026-11-28 12:16 CET",
  "capital": 10000,
  "prices": {
-  "BTCUSDT": 58727.72,
-  "ETHUSDT": 1624.21
+  "BTCUSDT": 59889.84,
+  "ETHUSDT": 1657.0
  },
  "strategies": [
   {
@@ -31,7 +31,7 @@
    "id": "S3",
    "name": "RSI14 Dip-Buy",
    "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
-   "equity": 9963.43,
+   "equity": 9994.74,
    "fees": 1.6,
    "trades": 2,
    "status": "2 poziții deschise",
@@ -41,7 +41,7 @@
    "id": "BH",
    "name": "Buy & Hold",
    "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
-   "equity": 9770.48,
+   "equity": 9965.77,
    "fees": 10,
    "trades": 2,
    "status": "Investit",
@@ -55,10 +55,10 @@
    "entry": 59953.06,
    "qty": 0.014754,
    "stop": 53175.26,
-   "price": 58727.72,
-   "value": 866.47,
-   "pnl": -18.08,
-   "pnl_pct": -2.04
+   "price": 59889.84,
+   "value": 883.61,
+   "pnl": -0.94,
+   "pnl_pct": -0.11
   },
   {
    "strategy": "S3",
@@ -66,10 +66,10 @@
    "entry": 1663.31,
    "qty": 0.432152,
    "stop": 1431.91,
-   "price": 1624.21,
-   "value": 701.91,
-   "pnl": -16.89,
-   "pnl_pct": -2.35
+   "price": 1657.0,
+   "value": 716.08,
+   "pnl": -2.72,
+   "pnl_pct": -0.38
   },
   {
    "strategy": "Buy&Hold",
@@ -77,10 +77,10 @@
    "entry": 59953.06,
    "qty": 0.083315,
    "stop": null,
-   "price": 58727.72,
-   "value": 4892.9,
-   "pnl": -102.09,
-   "pnl_pct": -2.04
+   "price": 59889.84,
+   "value": 4989.72,
+   "pnl": -5.27,
+   "pnl_pct": -0.11
   },
   {
    "strategy": "Buy&Hold",
@@ -88,10 +88,10 @@
    "entry": 1663.31,
    "qty": 3.003049,
    "stop": null,
-   "price": 1624.21,
-   "value": 4877.58,
-   "pnl": -117.42,
-   "pnl_pct": -2.35
+   "price": 1657.0,
+   "value": 4976.05,
+   "pnl": -18.95,
+   "pnl_pct": -0.38
   }
  ],
  "trades": [
@@ -150,8 +150,8 @@
   },
   {
    "k": "Cap. piață crypto",
-   "v": "2,07 T$",
-   "s": "−3,3% în 24h · dominanță BTC 57,8%"
+   "v": "2,08 T$",
+   "s": "−1,9% în 24h · dominanță BTC 57,8%"
   }
  ],
  "history": [
@@ -196,6 +196,13 @@
    "S2": 10000,
    "S3": 9963.43,
    "BH": 9770.48
+  },
+  {
+   "t": "16:05",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9994.74,
+   "BH": 9965.77
   }
  ]
 }
