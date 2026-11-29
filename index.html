@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-HQ Trading Desk · Paper Trading live</title>
-<meta name="theme-color" content="#0b0f17"><meta property="og:title" content="AI-HQ Trading Desk · Paper Trading live"><meta property="og:description" content="Strategii de trading simulate pe prețuri reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei."><meta property="og:type" content="website"><meta name="description" content="Experiment public AI-HQ: strategii de trading simulate pe date reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei.">
+<meta name="theme-color" content="#0b0f17"><meta property="og:title" content="AI-HQ Trading Desk · Paper Trading live"><meta property="og:description" content="Strategii de trading simulate pe prețuri reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei."><meta property="og:type" content="website"><link rel="canonical" href="https://trading.aihq.ro/"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:url" content="https://trading.aihq.ro/"><meta property="og:site_name" content="AI-HQ"><meta property="og:locale" content="ro_RO"><meta property="og:image" content="https://trading.aihq.ro/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI-HQ Trading Desk: strategii de trading simulate, cu bani virtuali"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Experiment public AI-HQ: strategii de trading simulate pe date reale, cu bani virtuali. Fiecare tranzacție, cu motivul ei.">
 <style>
 :root{--bg:#0b0f17;--card:#121826;--line:#1f2937;--tx:#e6ebf4;--mu:#8b97ad;--ac:#5eead4;--up:#34d399;--dn:#f87171;--c1:#94a3b8;--c2:#60a5fa;--c3:#fbbf24;--c4:#c084fc}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#13213a 0,transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -30,6 +30,7 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 @media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}@media(max-width:480px){.g4{grid-template-columns:1fr}.v{font-size:24px}}
 </style></head><body><div class="w">
 <nav><div class="logo">AI<b>-HQ</b> <span class="mu" style="font-weight:500">/ Trading Desk</span></div><div class="pill"><span class="dot"></span><span id="upd">live</span></div></nav>
+<main id="main">
 <h1>Un birou de trading condus de AI.<br><span>Banii sunt virtuali. Deciziile sunt reale.</span></h1>
 <p class="lead">Experiment public: 4 portofolii simulate pe prețuri live BTC și ETH. Fiecare cumpărare și vânzare apare aici cu motivul ei, iar rezultatul se compară cu simpla ținere (buy &amp; hold).</p>
 <div class="warn">Simulare pe capital virtual de 10.000 USD per strategie. Nu există cont de exchange, chei sau ordine reale. Nu este sfat financiar. Rezultatele trecute nu garantează nimic.</div>
@@ -41,6 +42,7 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 <h2>Strategii</h2><div class="grid g4" id="st"></div>
 <h2>Poziții deschise</h2><div class="card tw"><table id="pos"></table></div>
 <h2>Jurnal de tranzacții, cu motiv</h2><div class="card tw"><table id="tr"></table></div>
+</main>
 <footer><div>Construit de <a href="https://aihq.ro">AI-HQ</a>. Date: Binance market data publice, CoinGecko, alternative.me. Actualizat la fiecare 4 ore.</div><div><a class="cta" href="https://aihq.ro">Vezi ce poate face AI-HQ pentru firma ta</a></div></footer>
 </div>
 <script>
