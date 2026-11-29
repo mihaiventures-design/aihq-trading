@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28 20:05 CET",
+ "updated": "2026-11-29 08:05 CET",
  "start": "2026-11-28 12:16 CET",
  "capital": 10000,
  "prices": {
-  "BTCUSDT": 59490.04,
-  "ETHUSDT": 1649.44
+  "BTCUSDT": 59491.47,
+  "ETHUSDT": 1649.63
  },
  "strategies": [
   {
@@ -31,17 +31,17 @@
    "id": "S3",
    "name": "RSI14 Dip-Buy",
    "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
-   "equity": 9985.58,
+   "equity": 9985.68,
    "fees": 1.6,
    "trades": 2,
    "status": "2 poziții deschise",
-   "note": "RSI 26,6 BTC / 27,8 ETH"
+   "note": "RSI 25,7 BTC / 27,1 ETH · stopuri intacte"
   },
   {
    "id": "BH",
    "name": "Buy & Hold",
    "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
-   "equity": 9909.76,
+   "equity": 9910.45,
    "fees": 10,
    "trades": 2,
    "status": "Investit",
@@ -55,10 +55,10 @@
    "entry": 59953.06,
    "qty": 0.014754,
    "stop": 53175.26,
-   "price": 59490.04,
-   "value": 877.72,
-   "pnl": -7.71,
-   "pnl_pct": -0.87
+   "price": 59491.47,
+   "value": 877.74,
+   "pnl": -6.81,
+   "pnl_pct": -0.77
   },
   {
    "strategy": "S3",
@@ -66,10 +66,10 @@
    "entry": 1663.31,
    "qty": 0.432152,
    "stop": 1431.91,
-   "price": 1649.44,
-   "value": 712.81,
-   "pnl": -6.71,
-   "pnl_pct": -0.93
+   "price": 1649.63,
+   "value": 712.89,
+   "pnl": -5.91,
+   "pnl_pct": -0.82
   },
   {
    "strategy": "Buy&Hold",
@@ -77,10 +77,10 @@
    "entry": 59953.06,
    "qty": 0.083315,
    "stop": null,
-   "price": 59490.04,
-   "value": 4956.41,
-   "pnl": -43.59,
-   "pnl_pct": -0.87
+   "price": 59491.47,
+   "value": 4956.53,
+   "pnl": -38.46,
+   "pnl_pct": -0.77
   },
   {
    "strategy": "Buy&Hold",
@@ -88,10 +88,10 @@
    "entry": 1663.31,
    "qty": 3.003049,
    "stop": null,
-   "price": 1649.44,
-   "value": 4953.35,
-   "pnl": -46.65,
-   "pnl_pct": -0.93
+   "price": 1649.63,
+   "value": 4953.92,
+   "pnl": -41.08,
+   "pnl_pct": -0.82
   }
  ],
  "trades": [
@@ -135,8 +135,8 @@
  "market": [
   {
    "k": "Fear & Greed",
-   "v": "10",
-   "s": "Extreme Fear (4 zile la rând)"
+   "v": "11",
+   "s": "Extreme Fear (5 zile la rând)"
   },
   {
    "k": "BTC 30 zile",
@@ -182,6 +182,13 @@
    "S2": 10000,
    "S3": 9985.58,
    "BH": 9909.76
+  },
+  {
+   "t": "08:05",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9985.68,
+   "BH": 9910.45
   }
  ]
 }
