@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30 08:05 CET",
+ "updated": "2026-11-30 12:05 CET",
  "start": "2026-11-28 12:16 CET",
  "capital": 10000,
  "prices": {
-  "BTCUSDT": 60019.93,
-  "ETHUSDT": 1671.47
+  "BTCUSDT": 59738.55,
+  "ETHUSDT": 1665.87
  },
  "strategies": [
   {
@@ -31,7 +31,7 @@
    "id": "S3",
    "name": "RSI14 Dip-Buy",
    "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
-   "equity": 10002.91,
+   "equity": 9996.34,
    "fees": 1.6,
    "trades": 2,
    "status": "2 poziții deschise",
@@ -51,7 +51,7 @@
    "id": "BH",
    "name": "Buy & Hold",
    "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
-   "equity": 10020.07,
+   "equity": 9979.81,
    "fees": 10,
    "trades": 2,
    "status": "Investit",
@@ -65,10 +65,10 @@
    "entry": 59953.06,
    "qty": 0.014754,
    "stop": 53175.26,
-   "price": 60019.93,
-   "value": 885.53,
-   "pnl": 0.98,
-   "pnl_pct": 0.11
+   "price": 59738.55,
+   "value": 881.38,
+   "pnl": -3.17,
+   "pnl_pct": -0.36
   },
   {
    "strategy": "S3",
@@ -76,10 +76,10 @@
    "entry": 1663.31,
    "qty": 0.432152,
    "stop": 1431.91,
-   "price": 1671.47,
-   "value": 722.33,
-   "pnl": 3.53,
-   "pnl_pct": 0.49
+   "price": 1665.87,
+   "value": 719.91,
+   "pnl": 1.11,
+   "pnl_pct": 0.15
   },
   {
    "strategy": "Buy&Hold",
@@ -87,10 +87,10 @@
    "entry": 59953.06,
    "qty": 0.083315,
    "stop": null,
-   "price": 60019.93,
-   "value": 5000.56,
-   "pnl": 5.57,
-   "pnl_pct": 0.11
+   "price": 59738.55,
+   "value": 4977.12,
+   "pnl": -17.87,
+   "pnl_pct": -0.36
   },
   {
    "strategy": "Buy&Hold",
@@ -98,10 +98,10 @@
    "entry": 1663.31,
    "qty": 3.003049,
    "stop": null,
-   "price": 1671.47,
-   "value": 5019.51,
-   "pnl": 24.51,
-   "pnl_pct": 0.49
+   "price": 1665.87,
+   "value": 5002.69,
+   "pnl": 7.69,
+   "pnl_pct": 0.15
   }
  ],
  "trades": [
@@ -252,6 +252,14 @@
    "S3": 10002.91,
    "S4": 10000,
    "BH": 10020.07
+  },
+  {
+   "t": "12:05",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 9996.34,
+   "S4": 10000,
+   "BH": 9979.81
   }
  ]
 }
