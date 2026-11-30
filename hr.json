@@ -1,0 +1,23 @@
+{
+ "updated": "30.11.2026 20:32 UTC",
+ "start": "30.11.2026",
+ "last_candle": "29.11.2026",
+ "desks": {
+  "H1": {
+   "equity": 10000.0,
+   "cash": 10000.0,
+   "hist": [],
+   "pos": [],
+   "trades": 0,
+   "pend": []
+  },
+  "H2": {
+   "equity": 10000.0,
+   "cash": 10000.0,
+   "hist": [],
+   "pos": [],
+   "trades": 0,
+   "pend": []
+  }
+ }
+}
