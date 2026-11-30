@@ -29,11 +29,11 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 .cta{display:inline-block;background:var(--ac);color:#04201c;font-weight:700;border-radius:10px;padding:10px 18px;margin-top:6px}
 @media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}@media(max-width:480px){.g4{grid-template-columns:1fr}.v{font-size:24px}}
 .sc{display:flex;flex-direction:column;height:100%}.sc .m{margin-top:auto}.sc p{min-height:0;flex:1}.g4{align-items:stretch}.b{white-space:nowrap}td:nth-child(3){white-space:nowrap}h1{font-size:clamp(26px,4vw,40px);margin-top:18px}.lead{font-size:16px}.v{font-size:clamp(20px,2.6vw,26px)}
-</style></head><body><div class="w">
+.g4#st{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}</style></head><body><div class="w">
 <nav><div class="logo">AI<b>-HQ</b> <span class="mu" style="font-weight:500">/ Trading Desk</span></div><div class="pill"><span class="dot"></span><span id="upd">live</span></div></nav>
 <main id="main">
 <h1>Un birou de trading condus de AI.<br><span>Banii sunt virtuali. Deciziile sunt reale.</span></h1>
-<p class="lead">Experiment public: 4 portofolii simulate pe prețuri live BTC și ETH. Fiecare cumpărare și vânzare apare aici cu motivul ei, iar rezultatul se compară cu simpla ținere (buy &amp; hold).</p>
+<p class="lead">Experiment public: 5 portofolii simulate pe prețuri live BTC și ETH. Fiecare cumpărare și vânzare apare aici cu motivul ei, iar rezultatul se compară cu simpla ținere (buy &amp; hold).</p>
 <div class="warn">Simulare pe capital virtual de 10.000 USD per strategie. Nu există cont de exchange, chei sau ordine reale. Nu este sfat financiar. Rezultatele trecute nu garantează nimic.</div>
 
 <h2>Rezultat total</h2><div class="grid g4" id="kpi"></div>
@@ -41,6 +41,13 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 <div class="grid g2"><div class="card"><svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Evoluție capital"></svg><div class="leg" id="leg"></div></div>
 <div class="card"><div class="k" style="margin-bottom:12px">Pulsul pieței</div><div class="mk" id="mk"></div></div></div>
 <h2>Strategii</h2><div class="grid g4" id="st"></div>
+<h2>Ce spune istoricul (backtest, ~8,7 ani, BTC)</h2><div class="card tw"><table><tr><th>Strategie</th><th class="r">Sharpe</th><th class="r">Drawdown maxim</th><th class="r">Randament</th></tr>
+<tr><td>S1 SMA50</td><td class="r">1,19</td><td class="r">−15%</td><td class="r">+272%</td></tr>
+<tr><td>S2 Donchian 20/10</td><td class="r">1,10</td><td class="r">−14%</td><td class="r">+166%</td></tr>
+<tr><td>S3 RSI14 dip-buy</td><td class="r dn">−0,27</td><td class="r">−8%</td><td class="r dn">−6%</td></tr>
+<tr><td>S4 SMA50 + SMA200</td><td class="r">0,84</td><td class="r">−13%</td><td class="r">+101%</td></tr>
+<tr><td>Buy &amp; Hold</td><td class="r">0,68</td><td class="r">−77%</td><td class="r">+617%</td></tr></table>
+<p class="mu" style="font-size:13px;margin:12px 0 0">Spus onest: S3 a pierdut bani în simularea pe istoric, deci nu are avantaj dovedit. O ținem ca experiment public, ca să vedem live ce se întâmplă. Strategiile risc 1% per tranzacție stau mult pe cash, deci randamentul lor nu se compară direct cu ținerea; se compară Sharpe și drawdown. Simulare, nu garanție.</p></div>
 <h2>Poziții deschise</h2><div class="card tw"><table id="pos"></table></div>
 <h2>Jurnal de tranzacții, cu motiv</h2><div class="card tw"><table id="tr"></table></div>
 </main>
@@ -49,7 +56,7 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 <script>
 const f=(n,d=2)=>n.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFractionDigits:d});
 const cls=n=>n>0?'up':n<0?'dn':'mu';const sg=n=>(n>0?'+':'')+f(n);
-const col={S1:'#94a3b8',S2:'#60a5fa',S3:'#fbbf24',BH:'#c084fc'};
+const col={S1:'#94a3b8',S2:'#60a5fa',S3:'#fbbf24',S4:'#fb7185',BH:'#c084fc'};
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
 document.getElementById('upd').textContent='Actualizat '+d.updated;
 const best=[...d.strategies].sort((a,b)=>b.equity-a.equity)[0];
@@ -68,14 +75,14 @@ document.getElementById('mk').innerHTML=d.market.map(m=>`<div><div class="k">${m
 document.getElementById('pos').innerHTML='<tr><th>Strategie</th><th>Pereche</th><th class="r">Intrare</th><th class="r">Preț acum</th><th class="r">Stop</th><th class="r">Până la stop</th><th class="r">Valoare</th><th class="r">P&amp;L</th></tr>'+d.positions.map(p=>`<tr><td>${p.strategy}</td><td>${p.pair}</td><td class="r">${f(p.entry)}</td><td class="r">${f(p.price)}</td><td class="r">${p.stop?f(p.stop):'–'}</td><td class="r">${p.stop?'−'+f((p.price-p.stop)/p.price*100,1)+'%':'–'}</td><td class="r">$${f(p.value)}</td><td class="r ${cls(p.pnl)}">${sg(p.pnl)} (${sg(p.pnl_pct)}%)</td></tr>`).join('');
 document.getElementById('tr').innerHTML='<tr><th>Când</th><th>Strategie</th><th>Acțiune</th><th class="r">Preț</th><th class="r">USD</th><th>Motiv</th></tr>'+d.trades.map(t=>`<tr><td style="white-space:nowrap">${t.t.slice(8,10)+'.'+t.t.slice(5,7)+' '+t.t.slice(11)}</td><td>${t.strategy}</td><td><span class="b ${t.side=='BUY'?'buy':'sell'}">${t.side}</span> ${t.pair}</td><td class="r">${f(t.price)}</td><td class="r">$${f(t.usd)}</td><td class="why">${t.reason}</td></tr>`).join('');
 // chart
-const H=d.history,keys=['S1','S2','S3','BH'];
+const H=d.history,keys=['S1','S2','S3','S4','BH'];
 let dd=new Date(d.start.slice(0,10)+'T12:00:00'),prev='00:00';const lab=H.map((h,i)=>{if(i>0&&h.t<prev)dd.setDate(dd.getDate()+1);prev=h.t;return {day:String(dd.getDate()).padStart(2,'0')+'.'+String(dd.getMonth()+1).padStart(2,'0'),t:h.t}});
 const pc=v=>(v/d.capital-1)*100;const all=H.flatMap(h=>keys.map(k=>pc(h[k])));let lo=Math.min(...all,0),hi=Math.max(...all,0);const pad=Math.max((hi-lo)*.2,.15);lo-=pad;hi+=pad;
-const X=i=>46+(H.length>1?i/(H.length-1):0)*564,Y=v=>220-(v-lo)/(hi-lo)*190;let s='';
-for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="46" x2="610" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2937"/><text x="40" y="${Y(v)+4}" text-anchor="end" fill="#8b97ad" font-size="11">${sg(v).replace(',00','')}%</text>`}
-s+=`<line x1="46" x2="610" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="4 4"/>`;
+const X=i=>56+(H.length>1?i/(H.length-1):0)*554,Y=v=>220-(v-lo)/(hi-lo)*190;let s='';
+for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="56" x2="610" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2937"/><text x="50" y="${Y(v)+4}" text-anchor="end" fill="#8b97ad" font-size="11">${sg(v).replace(',00','')}%</text>`}
+s+=`<line x1="56" x2="610" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="4 4"/>`;
 keys.forEach(k=>{const pts=H.map((h,i)=>X(i)+','+Y(pc(h[k]))).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${col[k]}" stroke-width="${k=='BH'?2:2.5}" ${k=='BH'?'stroke-dasharray="5 4"':''} stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(H.length-1)}" cy="${Y(pc(H[H.length-1][k]))}" r="4" fill="${col[k]}"/>`});
-lab.forEach((l,i)=>{if(i==0||l.day!=lab[i-1].day){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="30" y2="226" stroke="#1f2937" stroke-dasharray="2 4"/><text x="${X(i)+3}" y="248" fill="#8b97ad" font-size="11">${l.day}</text>`}});
+lab.forEach((l,i)=>{if((i==0||l.day!=lab[i-1].day)&&X(i)<540){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="30" y2="226" stroke="#1f2937" stroke-dasharray="2 4"/><text x="${X(i)+3}" y="248" fill="#8b97ad" font-size="11">${l.day}</text>`}});
 s+=`<text x="610" y="248" text-anchor="end" fill="#8b97ad" font-size="11">acum ${lab[lab.length-1].t}</text>`;
 document.getElementById('ch').innerHTML=s;
 document.getElementById('leg').innerHTML=d.strategies.map(x=>`<span><i style="background:${col[x.id]}"></i>${x.name}</span>`).join('')+'<span class="mu">linia punctată = Buy &amp; Hold</span>';
