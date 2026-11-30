@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-HQ · HIGH RISK desk (simulare)</title><meta name="theme-color" content="#0b0f17"><meta name="robots" content="index,follow">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--line:#1f2937;--tx:#e6ebf4;--mu:#8b97ad;--ac:#5eead4;--up:#34d399;--dn:#f87171;--wa:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--ac);text-decoration:none}.w{max-width:900px;margin:0 auto;padding:0 16px 40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.logo{font-weight:800}.logo b{color:var(--ac)}
+.warn{border:1px solid var(--wa);background:#2a2208;color:var(--wa);border-radius:12px;padding:12px 14px;font-size:14px;margin:8px 0 16px}
+h1{font-size:clamp(26px,6vw,40px);margin:8px 0;letter-spacing:-1px}h1 span{color:var(--wa)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.k{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.5px}.v{font-size:26px;font-weight:700}.up{color:var(--up)}.dn{color:var(--dn)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+p.s{color:var(--mu);font-size:13px}
+</style></head><body><div class="w">
+<nav><div class="logo"><a href="https://aihq.ro">AI-<b>HQ</b></a></div><a href="/">← Desk principal (BTC/ETH)</a></nav>
+<div class="warn"><b>HIGH RISK · simulare.</b> Bani virtuali, zero bani reali. Altcoin-uri volatile; rezultatele din backtest nu garantează nimic și pot fi supraestimate. Nu este sfat financiar.</div>
+<h1>HIGH RISK <span>desk</span></h1>
+<p class="s">Două strategii pe altcoin-uri Binance lichide, fiecare cu 10.000 USD virtuali: H1 momentum (top 3 din 14 zile) și H2 breakout cu volum. Risc 1% per poziție, max 5 poziții, stop 2,5×ATR, pauză la -20% drawdown. Start: <span id="st"></span>.</p>
+<div id="d"></div>
+<div class="card"><div class="k">Ce spune backtestul (mar 2024 - nov 2026, 75 monede)</div>
+<table><tr><th></th><th>Randament</th><th>Sharpe</th><th>Drawdown</th></tr><tr><td>H1 momentum</td><td>+31,1%</td><td>0,63</td><td>-19,5%</td></tr><tr><td>H2 breakout</td><td>+15,0%</td><td>0,37</td><td>-20,5%</td></tr><tr><td>BTC buy&amp;hold</td><td>-12,2%</td><td>0,13</td><td>-53,5%</td></tr></table>
+<p class="s">H1 aproape dispare dacă execuția costă de 3 ori mai mult (+0,5%). Doar ~1/3 dintre tranzacții câștigă. Monedele moarte lipsesc din date (survivorship bias).</p></div>
+<p class="s">Actualizat: <span id="up"></span> · ultima lumânare zilnică închisă: <span id="lc"></span></p>
+</div>
+<script>
+fetch('hr.json?'+Date.now()).then(r=>r.json()).then(function(j){
+document.getElementById('st').textContent=j.start;document.getElementById('up').textContent=j.updated;document.getElementById('lc').textContent=j.last_candle;
+var n={H1:'H1 · Momentum',H2:'H2 · Breakout cu volum'},o='';
+Object.keys(j.desks).forEach(function(k){var x=j.desks[k],r=(x.equity/10000-1)*100;
+var rows=x.pos.map(function(p){var pl=(p.last/p.entry-1)*100;return '<tr><td>'+p.s+'</td><td>'+p.entry.toFixed(4)+'</td><td>'+p.last.toFixed(4)+'</td><td class="'+(pl>=0?'up':'dn')+'">'+pl.toFixed(1)+'%</td><td>'+p.stop.toFixed(4)+'</td></tr>'}).join('')||'<tr><td colspan=5 class="s">Fără poziții deschise (cash).</td></tr>';
+var pe=x.pend.length?'<p class="s">Ordine în așteptare (la deschiderea următoare): '+x.pend.map(function(a){return a[0]=='buy'?'cumpără '+a[1]:'vinde '+a[1]}).join(', ')+'</p>':'';
+o+='<div class="card"><div class="k">'+n[k]+'</div><div class="g"><div><div class="k">Echitate</div><div class="v">'+x.equity.toLocaleString('en-US',{maximumFractionDigits:0})+' $</div></div><div><div class="k">Randament</div><div class="v '+(r>=0?'up':'dn')+'">'+(r>=0?'+':'')+r.toFixed(2)+'%</div></div></div><p class="s">Tranzacții închise: '+x.trades+' · Cash: '+x.cash.toFixed(0)+' $</p><table><tr><th>Monedă</th><th>Intrare</th><th>Acum</th><th>P/L</th><th>Stop</th></tr>'+rows+'</table>'+pe+'</div>'});
+document.getElementById('d').innerHTML=o}).catch(function(){document.getElementById('d').innerHTML='<p class="s">Date indisponibile momentan.</p>'});
+</script></body></html>
