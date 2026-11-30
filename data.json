@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-30 00:05 CET",
+ "updated": "2026-11-30 04:05 CET",
  "start": "2026-11-28 12:16 CET",
  "capital": 10000,
  "prices": {
-  "BTCUSDT": 58985.55,
-  "ETHUSDT": 1624.82
+  "BTCUSDT": 60495.51,
+  "ETHUSDT": 1674.99
  },
  "strategies": [
   {
@@ -31,17 +31,27 @@
    "id": "S3",
    "name": "RSI14 Dip-Buy",
    "desc": "Contrarian: cumpără când RSI14 zilnic < 30, iese la RSI > 50, stop 2×ATR sau după 20 de zile.",
-   "equity": 9967.49,
+   "equity": 10011.45,
    "fees": 1.6,
    "trades": 2,
    "status": "2 poziții deschise",
-   "note": "RSI 25,7 BTC / 27,1 ETH · stopuri intacte"
+   "note": "Experiment: în backtest 8,7 ani a pierdut (vezi mai jos)"
+  },
+  {
+   "id": "S4",
+   "name": "SMA50 + filtru SMA200",
+   "desc": "Variantă nouă (din 30.11, paper): ca SMA50, dar intră doar dacă prețul e și peste media de 200 de zile. Iese sub SMA50 sau la stop 2×ATR.",
+   "equity": 10000,
+   "fees": 0,
+   "trades": 0,
+   "status": "Pe cash",
+   "note": "Sub ambele medii, așteaptă trendul"
   },
   {
    "id": "BH",
    "name": "Buy & Hold",
    "desc": "Benchmark: 5.000 USD BTC + 5.000 USD ETH la start, ținute.",
-   "equity": 9793.79,
+   "equity": 10070.26,
    "fees": 10,
    "trades": 2,
    "status": "Investit",
@@ -55,10 +65,10 @@
    "entry": 59953.06,
    "qty": 0.014754,
    "stop": 53175.26,
-   "price": 58985.55,
-   "value": 870.27,
-   "pnl": -14.28,
-   "pnl_pct": -1.61
+   "price": 60495.51,
+   "value": 892.55,
+   "pnl": 8.0,
+   "pnl_pct": 0.9
   },
   {
    "strategy": "S3",
@@ -66,10 +76,10 @@
    "entry": 1663.31,
    "qty": 0.432152,
    "stop": 1431.91,
-   "price": 1624.82,
-   "value": 702.17,
-   "pnl": -16.63,
-   "pnl_pct": -2.31
+   "price": 1674.99,
+   "value": 723.85,
+   "pnl": 5.05,
+   "pnl_pct": 0.7
   },
   {
    "strategy": "Buy&Hold",
@@ -77,10 +87,10 @@
    "entry": 59953.06,
    "qty": 0.083315,
    "stop": null,
-   "price": 58985.55,
-   "value": 4914.38,
-   "pnl": -80.61,
-   "pnl_pct": -1.61
+   "price": 60495.51,
+   "value": 5040.18,
+   "pnl": 45.19,
+   "pnl_pct": 0.9
   },
   {
    "strategy": "Buy&Hold",
@@ -88,10 +98,10 @@
    "entry": 1663.31,
    "qty": 3.003049,
    "stop": null,
-   "price": 1624.82,
-   "value": 4879.41,
-   "pnl": -115.59,
-   "pnl_pct": -2.31
+   "price": 1674.99,
+   "value": 5030.08,
+   "pnl": 35.08,
+   "pnl_pct": 0.7
   }
  ],
  "trades": [
@@ -135,8 +145,8 @@
  "market": [
   {
    "k": "Fear & Greed",
-   "v": "11",
-   "s": "Extreme Fear (5 zile la rând)"
+   "v": "19",
+   "s": "Fear (a ieșit din Extreme Fear)"
   },
   {
    "k": "BTC 30 zile",
@@ -160,63 +170,80 @@
    "S1": 10000,
    "S2": 10000,
    "S3": 9998.4,
-   "BH": 9990.0
+   "BH": 9990.0,
+   "S4": 10000
   },
   {
    "t": "12:20",
    "S1": 10000,
    "S2": 10000,
    "S3": 9981.62,
-   "BH": 9886.59
+   "BH": 9886.59,
+   "S4": 10000
   },
   {
    "t": "16:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9984.01,
-   "BH": 9901.0
+   "BH": 9901.0,
+   "S4": 10000
   },
   {
    "t": "20:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9985.58,
-   "BH": 9909.76
+   "BH": 9909.76,
+   "S4": 10000
   },
   {
    "t": "08:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9985.68,
-   "BH": 9910.45
+   "BH": 9910.45,
+   "S4": 10000
   },
   {
    "t": "12:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9963.43,
-   "BH": 9770.48
+   "BH": 9770.48,
+   "S4": 10000
   },
   {
    "t": "16:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9994.74,
-   "BH": 9965.77
+   "BH": 9965.77,
+   "S4": 10000
   },
   {
    "t": "20:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 10012.39,
-   "BH": 10073.83
+   "BH": 10073.83,
+   "S4": 10000
   },
   {
    "t": "00:05",
    "S1": 10000,
    "S2": 10000,
    "S3": 9967.49,
-   "BH": 9793.79
+   "BH": 9793.79,
+   "S4": 10000
+  },
+  {
+   "t": "04:05",
+   "S1": 10000,
+   "S2": 10000,
+   "S3": 10011.45,
+   "S4": 10000,
+   "BH": 10070.26
   }
  ]
 }
