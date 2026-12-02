@@ -40,6 +40,8 @@ footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);colo
 <h2>Randament de la start (%)</h2>
 <div class="grid g2"><div class="card"><svg id="ch" viewBox="0 0 640 260" width="100%" role="img" aria-label="Evoluție capital"></svg><div class="leg" id="leg"></div></div>
 <div class="card"><div class="k" style="margin-bottom:12px">Pulsul pieței</div><div class="mk" id="mk"></div></div></div>
+<h2>Desk HIGH RISK <span class="mu" style="font-size:14px;font-weight:500">· simulare separată · intrări suspendate (audit)</span></h2>
+<div class="grid g2" id="hr"><div class="card"><div class="k">Se încarcă…</div></div></div>
 <h2>Strategii</h2><div class="grid g4" id="st"></div>
 <h2>Ce spune istoricul (backtest, ~8,7 ani, BTC)</h2><div class="card tw"><table><tr><th>Strategie</th><th class="r">Sharpe</th><th class="r">Drawdown maxim</th><th class="r">Randament</th></tr>
 <tr><td>S1 SMA50</td><td class="r">1,19</td><td class="r">−15%</td><td class="r">+272%</td></tr>
@@ -87,4 +89,9 @@ s+=`<text x="610" y="248" text-anchor="end" fill="#8b97ad" font-size="11">acum $
 document.getElementById('ch').innerHTML=s;
 document.getElementById('leg').innerHTML=d.strategies.map(x=>`<span><i style="background:${col[x.id]}"></i>${x.name}</span>`).join('')+'<span class="mu">linia punctată = Buy &amp; Hold</span>';
 });
+fetch('hr.json?'+Date.now()).then(r=>r.json()).then(j=>{
+const nm={'H1':'H1 · Momentum','H2':'H2 · Breakout cu volum'};
+document.getElementById('hr').innerHTML=Object.keys(j.desks).map(x=>{const q=j.desks[x];const r=(q.equity/10000-1)*100;const np=q.pos?q.pos.length:0;
+return `<div class="card sc"><div class="top"><h3>${nm[x]||x}</h3><span class="tag">${q.trades} tranz.</span></div><div class="v">$${f(q.equity)}</div><div class="s ${cls(r)}">${sg(r)}% de la start</div><p>${np?np+' poziții deschise: '+q.pos.map(p=>p.s).join(', '):'fără poziții deschise (cash)'}</p><div class="m"><span>Actualizat ${j.updated}</span><span><a href="/hr.html" style="color:#fbbf24">detalii HIGH RISK ›</a></span></div></div>`}).join('');
+}).catch(()=>{document.getElementById('hr').innerHTML='';});
 </script></body></html>
