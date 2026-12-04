@@ -78,16 +78,17 @@ document.getElementById('pos').innerHTML='<tr><th>Strategie</th><th>Pereche</th>
 document.getElementById('tr').innerHTML='<tr><th>Când</th><th>Strategie</th><th>Acțiune</th><th class="r">Preț</th><th class="r">USD</th><th>Motiv</th></tr>'+[...d.trades].reverse().map(t=>`<tr><td style="white-space:nowrap">${t.t.slice(8,10)+'.'+t.t.slice(5,7)+' '+t.t.slice(11)}</td><td>${t.strategy}</td><td><span class="b ${t.side=='BUY'?'buy':'sell'}">${t.side}</span> ${t.pair}</td><td class="r">${f(t.price)}</td><td class="r">$${f(t.usd)}</td><td class="why">${t.reason}</td></tr>`).join('');
 // chart
 const H=d.history,keys=['S1','S2','S3','S4','BH'];
-let dd=new Date(d.start.slice(0,10)+'T12:00:00'),prev='00:00';const lab=H.map((h,i)=>{if(i>0&&h.t<prev)dd.setDate(dd.getDate()+1);prev=h.t;return {day:String(dd.getDate()).padStart(2,'0')+'.'+String(dd.getMonth()+1).padStart(2,'0'),t:h.t}});
+let dd=new Date(d.start.slice(0,10)+'T12:00:00'),prev='00:00';const lab=H.map((h,i)=>{if(i>0&&h.t<prev)dd.setDate(dd.getDate()+1);prev=h.t;const dtc=new Date(dd.getTime());dtc.setHours(+h.t.slice(0,2),+h.t.slice(3,5),0,0);return {day:String(dd.getDate()).padStart(2,'0')+'.'+String(dd.getMonth()+1).padStart(2,'0'),t:h.t,dt:dtc}});
 const pc=v=>(v/d.capital-1)*100;const all=H.flatMap(h=>keys.map(k=>pc(h[k])));let lo=Math.min(...all,0),hi=Math.max(...all,0);const pad=Math.max((hi-lo)*.2,.15);lo-=pad;hi+=pad;
 const X=i=>56+(H.length>1?i/(H.length-1):0)*554,Y=v=>220-(v-lo)/(hi-lo)*190;let s='';
 for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;s+=`<line x1="56" x2="610" y1="${Y(v)}" y2="${Y(v)}" stroke="#1f2937"/><text x="50" y="${Y(v)+4}" text-anchor="end" fill="#8b97ad" font-size="11">${sg(v).replace(',00','')}%</text>`}
 s+=`<line x1="56" x2="610" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="4 4"/>`;
 keys.forEach(k=>{const pts=H.map((h,i)=>X(i)+','+Y(pc(h[k]))).join(' ');s+=`<polyline points="${pts}" fill="none" stroke="${col[k]}" stroke-width="${k=='BH'?2:2.5}" ${k=='BH'?'stroke-dasharray="5 4"':''} stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(H.length-1)}" cy="${Y(pc(H[H.length-1][k]))}" r="4" fill="${col[k]}"/>`});
+d.trades.forEach(tr=>{if(!keys.includes(tr.strategy))return;const td=new Date(tr.t.replace(' ','T'));let bi=0,bd=1e18;lab.forEach((l,i)=>{const q=Math.abs(l.dt-td);if(q<bd){bd=q;bi=i}});s+=`<circle cx="${X(bi)}" cy="${Y(pc(H[bi][tr.strategy]))}" r="5" fill="${tr.side=='BUY'?'#22c55e':'#ef4444'}" stroke="#0b0f17" stroke-width="2"><title>${tr.side} ${tr.pair} @ ${tr.price}</title></circle>`});
 lab.forEach((l,i)=>{if((i==0||l.day!=lab[i-1].day)&&X(i)<540){s+=`<line x1="${X(i)}" x2="${X(i)}" y1="30" y2="226" stroke="#1f2937" stroke-dasharray="2 4"/><text x="${X(i)+3}" y="248" fill="#8b97ad" font-size="11">${l.day}</text>`}});
 s+=`<text x="610" y="248" text-anchor="end" fill="#8b97ad" font-size="11">acum ${lab[lab.length-1].t}</text>`;
 document.getElementById('ch').innerHTML=s;
-document.getElementById('leg').innerHTML=d.strategies.map(x=>`<span><i style="background:${col[x.id]}"></i>${x.name}</span>`).join('')+'<span class="mu">linia punctată = Buy &amp; Hold</span>';
+document.getElementById('leg').innerHTML=d.strategies.map(x=>`<span><i style="background:${col[x.id]}"></i>${x.name}</span>`).join('')+'<span class="mu">linia punctată = Buy &amp; Hold · punctele = tranzacții (verde cumpărare, roșu vânzare)</span>';
 });
 fetch('hr.json?'+Date.now()).then(r=>r.json()).then(j=>{
 const nm={'H1':'H1 · Momentum','H2':'H2 · Breakout cu volum'};
