@@ -60,7 +60,7 @@ const f=(n,d=2)=>n.toLocaleString('ro-RO',{minimumFractionDigits:d,maximumFracti
 const cls=n=>n>0?'up':n<0?'dn':'mu';const sg=n=>(n>0?'+':'')+f(n);
 const col={S1:'#94a3b8',S2:'#60a5fa',S3:'#fbbf24',S4:'#fb7185',BH:'#c084fc'};
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
-document.getElementById('upd').textContent='Actualizat '+d.updated;
+{const u=document.getElementById('upd'),m=d.updated.match(/(\d{4}-\d\d-\d\d) (\d\d:\d\d)/);let ex='';if(m){const mn=Math.round((Date.now()-Date.parse(m[1]+'T'+m[2]+':00+01:00'))/6e4);if(mn>=0){ex=' · acum '+(mn>=60?Math.floor(mn/60)+' h '+(mn%60)+' min':mn+' min');if(mn>360){ex+=' (date vechi)';u.style.color='#f59e0b'}}}u.textContent='Actualizat '+d.updated+ex}
 const best=[...d.strategies].sort((a,b)=>b.equity-a.equity)[0];
 const tot=d.strategies.filter(s=>s.id!='BH');const bh=d.strategies.find(s=>s.id=='BH');
 const open=d.positions.filter(p=>p.strategy!='Buy&Hold').length;
